@@ -6,9 +6,9 @@
   "author": "nandoblanco",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nandoblanco/verify-ui.git"
+    "url": "https://github.com/nandoblanco/skill-verify-ui.git"
   },
-  "homepage": "https://github.com/nandoblanco/verify-ui#readme",
+  "homepage": "https://github.com/nandoblanco/skill-verify-ui#readme",
   "sideEffects": false,
   "engines": {
     "node": ">=18"

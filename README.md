@@ -36,7 +36,7 @@ When iterating on HTML, CSS, or frontend JavaScript with an AI coding agent, ver
 ### Option 1: Install via Agent Skills CLI (Recommended)
 
 ```sh
-npx skills add nandoblanco/verify-ui
+npx skills add nandoblanco/skill-verify-ui
 ```
 
 Then install Node dependencies and Chromium once inside the installed skill directory (for example, `~/.agents/skills/verify-ui` or `~/.claude/skills/verify-ui`):
@@ -51,7 +51,7 @@ npm run setup
 Clone into whichever skills directory your agent reads (`~/.agents/skills/verify-ui`, `~/.claude/skills/verify-ui`, or `.agents/skills/verify-ui` inside a project):
 
 ```sh
-git clone https://github.com/nandoblanco/verify-ui.git ~/.agents/skills/verify-ui
+git clone https://github.com/nandoblanco/skill-verify-ui.git ~/.agents/skills/verify-ui
 cd ~/.agents/skills/verify-ui
 npm install
 npm run setup
