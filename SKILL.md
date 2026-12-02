@@ -2,7 +2,7 @@
 name: verify-ui
 description: "Playwright edit-and-retest loop for local web UI changes at desktop and mobile widths. Catches console/HTTP errors, overflow, clipped text/inputs, leaked values, API faults (--fault), a11y (--a11y), and mockup diffs (--ref)."
 license: MIT
-compatibility: "Requires Node.js 18+, playwright, and @axe-core/playwright (install once with `npm install && npx playwright install chromium` in the skill directory)."
+compatibility: "Requires Node.js 22.20+, playwright, and @axe-core/playwright (install once with `npm install && npx playwright install chromium` in the skill directory)."
 ---
 
 # Verify UI (Targeted Edit-and-Retest Loop)

@@ -33,6 +33,8 @@ When iterating on HTML, CSS, or frontend JavaScript with an AI coding agent, ver
 
 ## Installation
 
+Requires Node.js 22.20+.
+
 ### Option 1: Install via Agent Skills CLI (Recommended)
 
 ```sh
@@ -56,6 +58,18 @@ cd ~/.agents/skills/verify-ui
 npm install
 npm run setup
 ```
+
+### Option 3: Install the Standalone Runner from npm
+
+Install the runner in your project without registering the Agent Skill:
+
+```sh
+npm install @nandoblanco/verify-ui
+npx playwright install chromium
+node node_modules/@nandoblanco/verify-ui/scripts/verify-ui.mjs http://localhost:3000 --widths 375,1440
+```
+
+Use Option 1 or 2 when your coding agent should also discover `SKILL.md`.
 
 ### From a Local Directory
 

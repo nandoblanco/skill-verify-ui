@@ -1,6 +1,6 @@
 {
-  "name": "verify-ui",
-  "version": "1.0.0",
+  "name": "@nandoblanco/verify-ui",
+  "version": "1.0.1",
   "description": "Portable Agent Skill and Playwright verification runner for fast UI edit-and-retest loops, interactive step assertions, API fault injection, and side-by-side mockup comparison.",
   "license": "MIT",
   "author": "nandoblanco",
@@ -10,8 +10,11 @@
   },
   "homepage": "https://github.com/nandoblanco/skill-verify-ui#readme",
   "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.20.0"
   },
   "scripts": {
     "setup": "playwright install chromium",

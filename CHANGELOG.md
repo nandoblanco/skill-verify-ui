@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (2026-12-02)
+
+- Correct the Node.js requirement to 22.20+ across package metadata, the lockfile, skill compatibility, and installation documentation to cover the locked dependencies and Skills CLI.
+- Prepare the first public npm release as `@nandoblanco/verify-ui` with public access and standalone runner installation instructions. The Agent Skill name and GitHub installation command remain unchanged.
+
 ## 1.0.0 (2026-11-27)
 
 - Initial public release of the `verify-ui` Agent Skill (`SKILL.md`, `references/steps-format.md`, `scripts/verify-ui.mjs`, `scripts/dom-checks.mjs`).
