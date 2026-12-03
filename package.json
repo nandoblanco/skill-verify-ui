@@ -1,14 +1,14 @@
 {
-  "name": "@nandoblanco/verify-ui",
-  "version": "1.0.1",
+  "name": "@nandoblanco/ui-fix-loop",
+  "version": "1.1.0",
   "description": "Portable Agent Skill and Playwright verification runner for fast UI edit-and-retest loops, interactive step assertions, API fault injection, and side-by-side mockup comparison.",
   "license": "MIT",
   "author": "nandoblanco",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nandoblanco/skill-verify-ui.git"
+    "url": "https://github.com/nandoblanco/skill-ui-fix-loop.git"
   },
-  "homepage": "https://github.com/nandoblanco/skill-verify-ui#readme",
+  "homepage": "https://github.com/nandoblanco/skill-ui-fix-loop#readme",
   "sideEffects": false,
   "publishConfig": {
     "access": "public"
@@ -18,7 +18,7 @@
   },
   "scripts": {
     "setup": "playwright install chromium",
-    "verify": "node scripts/verify-ui.mjs"
+    "verify": "node scripts/ui-fix-loop.mjs"
   },
   "files": [
     "SKILL.md",
@@ -28,6 +28,7 @@
     "assets/screenshot.png",
     "references/steps-format.md",
     "scripts/dom-checks.mjs",
+    "scripts/ui-fix-loop.mjs",
     "scripts/verify-ui.mjs"
   ],
   "dependencies": {

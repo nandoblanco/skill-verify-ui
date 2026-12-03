@@ -1,8 +1,8 @@
-# verify-ui
+# ui-fix-loop
 
 **Portable Agent Skill and Node Playwright verification runner**: fast edit-and-retest loops across desktop and mobile widths, automatic DOM clipping and runtime-error detection, declarative interactive step assertions, API fault injection, and side-by-side design mockup comparison.
 
-![verify-ui preview](./assets/screenshot.png)
+![ui-fix-loop preview](./assets/screenshot.png)
 
 ## Background
 
@@ -12,10 +12,10 @@ When iterating on HTML, CSS, or frontend JavaScript with an AI coding agent, ver
 2. **One-off Playwright scripts waste time and drift:** rewriting inline browser scripts for every modal, tab, form validation flow, or API failure state burns tokens and often reuses dirty page state instead of proving fixes in a fresh context.
 3. **Design-match tweaks lack a consistent side-by-side view:** comparing a local page against a mockup PNG or reference URL requires manual alignment, and without a clear stop-loss rule agents can loop indefinitely on minor deltas.
 
-`verify-ui` packages that workflow into a single self-contained Agent Skill (`SKILL.md` + Node ESM runner):
+`ui-fix-loop` packages that workflow into a single self-contained Agent Skill (`SKILL.md` + Node ESM runner):
 
 1. **Zero-boilerplate DOM & runtime checks (`scripts/dom-checks.mjs`):** every run opens a fresh Chromium context per viewport width and automatically checks `pageerror`, `console.error`, unexpected HTTP 4xx/5xx, horizontal overflow, clipped text, clipped input/select/textarea values, and leaked runtime strings.
-2. **Declarative flows, fault injection, and visual diffs (`scripts/verify-ui.mjs`):** pass `--steps` JSON to drive clicks, inputs, keyboard keys, and assertions; `--fault` to simulate HTTP 500, aborts, malformed JSON, empty bodies, hangs, or latency; `--ref` to stitch a Reference vs. Actual comparison sheet; and `--a11y` for WCAG 2.0/2.1/2.2 A/AA/AAA axe-core checks.
+2. **Declarative flows, fault injection, and visual diffs (`scripts/ui-fix-loop.mjs`):** pass `--steps` JSON to drive clicks, inputs, keyboard keys, and assertions; `--fault` to simulate HTTP 500, aborts, malformed JSON, empty bodies, hangs, or latency; `--ref` to stitch a Reference vs. Actual comparison sheet; and `--a11y` for WCAG 2.0/2.1/2.2 A/AA/AAA axe-core checks.
 3. **Cross-agent portability (`SKILL.md`):** follows the open Agent Skills specification so it works in Claude Code, OpenCode, Cursor, Codex, and standalone terminals with no host-specific plugins or wrappers.
 
 ## Features
@@ -29,7 +29,7 @@ When iterating on HTML, CSS, or frontend JavaScript with an AI coding agent, ver
 | Network fault injection | Repeatable `--fault pattern=mode` intercepts matching requests with any HTTP status (`500`, `403`, `404`), `abort`, `malformed`, `empty`, `hang`, or `slow:<ms>`. |
 | Side-by-side design comparison | `--ref <image-or-url>` builds a labeled `compare-<width>.png` sheet placing Reference on the left and Actual on the right. |
 | Optional WCAG AAA axe pass | `--a11y` runs `@axe-core/playwright` (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`, `wcag2aaa`, `wcag21aaa`) on initial load and every captured step, tagging AAA-only violations with `[AAA]`. |
-| Deterministic exit code & summary | Exits `0` on pass and `1` on any failure, writing `verify-summary.json` plus all PNG captures into `.screenshots/verify-ui/` (or `--out`). |
+| Deterministic exit code & summary | Exits `0` on pass and `1` on any failure, writing `verify-summary.json` plus all PNG captures into `.screenshots/ui-fix-loop/` (or `--out`). |
 
 ## Installation
 
@@ -38,10 +38,10 @@ Requires Node.js 22.20+.
 ### Option 1: Install via Agent Skills CLI (Recommended)
 
 ```sh
-npx skills add nandoblanco/skill-verify-ui
+npx skills add nandoblanco/skill-ui-fix-loop
 ```
 
-Then install Node dependencies and Chromium once inside the installed skill directory (for example, `~/.agents/skills/verify-ui` or `~/.claude/skills/verify-ui`):
+Then install Node dependencies and Chromium once inside the installed skill directory (for example, `~/.agents/skills/ui-fix-loop` or `~/.claude/skills/ui-fix-loop`):
 
 ```sh
 npm install
@@ -50,11 +50,11 @@ npm run setup
 
 ### Option 2: Clone Directly into Your Skills Folder
 
-Clone into whichever skills directory your agent reads (`~/.agents/skills/verify-ui`, `~/.claude/skills/verify-ui`, or `.agents/skills/verify-ui` inside a project):
+Clone into whichever skills directory your agent reads (`~/.agents/skills/ui-fix-loop`, `~/.claude/skills/ui-fix-loop`, or `.agents/skills/ui-fix-loop` inside a project):
 
 ```sh
-git clone https://github.com/nandoblanco/skill-verify-ui.git ~/.agents/skills/verify-ui
-cd ~/.agents/skills/verify-ui
+git clone https://github.com/nandoblanco/skill-ui-fix-loop.git ~/.agents/skills/ui-fix-loop
+cd ~/.agents/skills/ui-fix-loop
 npm install
 npm run setup
 ```
@@ -64,9 +64,9 @@ npm run setup
 Install the runner in your project without registering the Agent Skill:
 
 ```sh
-npm install @nandoblanco/verify-ui
+npm install @nandoblanco/ui-fix-loop
 npx playwright install chromium
-node node_modules/@nandoblanco/verify-ui/scripts/verify-ui.mjs http://localhost:3000 --widths 375,1440
+node node_modules/@nandoblanco/ui-fix-loop/scripts/ui-fix-loop.mjs http://localhost:3000 --widths 375,1440
 ```
 
 Use Option 1 or 2 when your coding agent should also discover `SKILL.md`.
@@ -76,10 +76,24 @@ Use Option 1 or 2 when your coding agent should also discover `SKILL.md`.
 Run the CLI directly against any local dev server or `file://` page without registering the skill:
 
 ```sh
-node /path/to/verify-ui/scripts/verify-ui.mjs http://localhost:3000 --widths 375,1440
+node /path/to/ui-fix-loop/scripts/ui-fix-loop.mjs http://localhost:3000 --widths 375,1440
 ```
 
 ## Usage
+
+### Migration from verify-ui
+
+The skill and npm package are now named `ui-fix-loop`; the GitHub repository is `skill-ui-fix-loop`. Update installed skill folders and commands to the new names. `scripts/verify-ui.mjs` remains a compatibility entrypoint inside the new package. The default output folder is now `.screenshots/ui-fix-loop/`; `--out` still overrides it and `verify-summary.json` is unchanged.
+
+The coding agent performs the test, inspect, edit, and retest loop. The standalone runner performs one verification pass and does not edit source or retry automatically.
+
+### How the loop knows it is done
+
+Define the requested outcome, pages, states, viewport widths, and observable acceptance criteria before editing. A design reference is optional. With `--ref`, the runner creates a side-by-side image for the agent to inspect; it does not calculate a similarity score or decide whether the design matches. Without a reference, verify the requested behavior, stated layout requirements, and existing project conventions.
+
+The scoped change is done only when the final run demonstrates every acceptance criterion, automated checks pass (or each false positive is explicitly justified), and the agent inspects every final screenshot. For example: a dialog opens by keyboard, closes on Escape, restores focus to its trigger, and fits at 375px and 1440px. Exit `0` alone is not proof of visual correctness or good UX. A justified false positive still produces a nonzero runner exit and must be disclosed as an exception.
+
+Report untested states as **unverified** and unresolved failures or the three-pass stop-loss as **blocked**, not done. This is scoped implementation verification, not usability research or proof that users can accomplish their goals.
 
 ### Agent Workflow (`SKILL.md`)
 
@@ -92,7 +106,7 @@ Once installed, ask your agent to verify a UI change using natural phrases such 
 The skill instructs the agent to:
 
 1. Reproduce reported bugs before editing code.
-2. Run `scripts/verify-ui.mjs` from the project root so screenshots save under `.screenshots/verify-ui/`.
+2. Run `scripts/ui-fix-loop.mjs` from the project root so screenshots save under `.screenshots/ui-fix-loop/`.
 3. Inspect every captured PNG directly (automated checks do not replace visual review).
 4. Re-run in a fresh context until exit code is `0`, stopping after 3 passes if the same failure persists to avoid blind loops.
 
@@ -102,16 +116,16 @@ Run from your project root:
 
 ```sh
 # Basic mobile + desktop verification
-node scripts/verify-ui.mjs http://localhost:3000 --widths 375,1440
+node scripts/ui-fix-loop.mjs http://localhost:3000 --widths 375,1440
 
 # Interactive steps + WCAG AAA axe checks
-node scripts/verify-ui.mjs http://localhost:3000/settings --steps ./steps.json --a11y
+node scripts/ui-fix-loop.mjs http://localhost:3000/settings --steps ./steps.json --a11y
 
 # Side-by-side comparison against a mockup PNG or reference URL
-node scripts/verify-ui.mjs http://localhost:3000/pricing --widths 1440 --ref ./mockups/pricing.png
+node scripts/ui-fix-loop.mjs http://localhost:3000/pricing --widths 1440 --ref ./mockups/pricing.png
 
 # Test error and latency resilience
-node scripts/verify-ui.mjs http://localhost:3000/checkout --steps ./checkout-steps.json --fault "/api/pay=500" --fault "/api/tax=slow:1200"
+node scripts/ui-fix-loop.mjs http://localhost:3000/checkout --steps ./checkout-steps.json --fault "/api/pay=500" --fault "/api/tax=slow:1200"
 ```
 
 ## Step File & Fault Reference
@@ -146,9 +160,9 @@ node scripts/verify-ui.mjs http://localhost:3000/checkout --steps ./checkout-ste
 
 ## How It Works (Architecture & Internals)
 
-### 1. Argument Parsing & Output Setup (`scripts/verify-ui.mjs`)
+### 1. Argument Parsing & Output Setup (`scripts/ui-fix-loop.mjs`)
 
-`flag()` and `flags()` parse single and repeatable CLI flags (`--widths`, `--steps`, `--ref`, `--fault`, `--a11y`, `--out`, `--name`, `--no-full`, `--help`). Any `http://`, `https://`, or `file://` URL is accepted. Screenshots and `verify-summary.json` default to `.screenshots/verify-ui/` relative to the caller's working directory so skill files stay clean.
+`flag()` and `flags()` parse single and repeatable CLI flags (`--widths`, `--steps`, `--ref`, `--fault`, `--a11y`, `--out`, `--name`, `--no-full`, `--help`). Any `http://`, `https://`, or `file://` URL is accepted. Screenshots and `verify-summary.json` default to `.screenshots/ui-fix-loop/` relative to the caller's working directory so skill files stay clean.
 
 ### 2. Per-Width Context Isolation & Fault Routing (`parseFault` & `context.route`)
 
@@ -174,7 +188,7 @@ Every failure appends `{ width, state, rule, detail }` via `recordFail()`. At co
 ## Directory Structure
 
 ```text
-verify-ui/
+ui-fix-loop/
 ├── SKILL.md                  # Agent Skill instructions and trigger metadata
 ├── README.md                 # Documentation and CLI reference
 ├── CHANGELOG.md              # Release history
@@ -187,14 +201,15 @@ verify-ui/
 │   └── steps-format.md       # Step actions, assertions, and fault modes
 └── scripts/
     ├── dom-checks.mjs        # Shared browser-side overflow/clipping/leak checks
-    └── verify-ui.mjs         # Main Playwright verification CLI
+    ├── ui-fix-loop.mjs       # Main Playwright verification CLI
+    └── verify-ui.mjs         # Legacy runner entrypoint
 ```
 
 ## CLI Commands
 
 ```sh
 # Print usage
-node scripts/verify-ui.mjs --help
+node scripts/ui-fix-loop.mjs --help
 
 # Install Chromium once after npm install
 npm run setup

@@ -1,4 +1,4 @@
-# Step File & Fault Injection Format (`verify-ui.mjs`)
+# Step File & Fault Injection Format (`ui-fix-loop.mjs`)
 
 Pass `--steps <file.json>` to drive interactive flows and assert UI state at every width in `--widths`.
 
